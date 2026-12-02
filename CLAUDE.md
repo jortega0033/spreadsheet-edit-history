@@ -117,3 +117,26 @@ How a ticket gets from the queue to the owner. Each piece has one home; this par
 ## Loop
 
 Loop Engineering is set up with the `issue-triage` pattern at L1: report-only and started by hand. It has no scheduler and makes no GitHub writes. See [LOOP.md](LOOP.md) and [loop-constraints.md](loop-constraints.md).
+
+<!-- sdlc-kit:tools start -->
+## Tools: one per job
+
+Each job has one tool. Do not run a second tool for the same job, and do not install other skills or plugins in a ticket. Where a user-level skill and a repository skill do the same job, use the repository one.
+
+| Job | Tool | Rule |
+|---|---|---|
+| Ticket flow | `/next-ticket`, `/implement-ticket`, Loop triage | Leads. Other skills help inside a ticket; none of them picks, splits or merges tickets. |
+| End-to-end technical spec | `/tech-spec` (owner-started): architecture, infra, backend, data, DevOps, frontend, security, privacy, observability, cost, one specialist per section | Before the first ticket and before a change to a boundary, data model, deployment or cost. |
+| Specs and design documents | Elephant-Goldfish: Spec drafts with fresh-eyes reviewers (`/egm:egm-draft`, `/egm:egm-review`), and the drift report that compares documents with the code (`/egm:egm-drift-report`) | Its reviewers are extra readers, not a gate. |
+| Test-first work | `tdd` | Use for any ticket that changes behaviour. |
+| Hard bugs and slow paths | `diagnosing-bugs` | Before guessing at a fix. |
+| Module boundaries | `codebase-design` | When a ticket adds or changes an interface or a seam. |
+| Open logic or UI question | `prototype` | Throwaway code on its own branch, never merged. |
+| Milestone retrospective | `/retro` (owner-started; reads `writing-for-agents`) | After each milestone: propose changes to checks, standards and `CLAUDE.md`; the owner decides. |
+| Code security review | `/security-audit` (owner-started, Cloudflare): reads the code for exploitable bugs and proposes the smallest fix | Before a release and on changes to auth, permissions, data access or parsing, only on this repository's own code. Without an OS sandbox (no network, empty environment) it only reads source; never give it real secrets. Start with the `quick` profile or a budget: one run finds about half of what several find. Its validators need WSL, Linux or macOS. |
+| Code quality | Code Reviewer and Reality Checker | The gates decide; nothing replaces them. |
+| UI | `ui-ux-pro-max` to start a screen, `docs/ui-quality.md` to check it | Binding for every changed screen. |
+| Copy | `unslop` | User-facing text, documentation and pull request text. |
+
+Third-party tools and their licences: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+<!-- sdlc-kit:tools end -->
